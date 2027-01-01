@@ -33,9 +33,7 @@ A little pixel-art buddy, powered by Claude, that lives on your Windows desktop.
 
 With two monitors, his desk goes on the second one, so he doesn't cover your game. With one monitor it goes in the bottom-right corner, and a game in exclusive fullscreen will hide him.
 
-### VALORANT recaps (experimental)
-
-This is new and hasn't been tried much on real matches yet.
+### VALORANT recaps
 
 1. In the tray menu, tick **Watch my VALORANT matches (for recaps)**. It's off by default.
 2. Play. During a match he sits on his beanbag with popcorn. A blinking red dot means he's taking screenshots.
