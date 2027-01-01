@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Ask the buddy</title>
+<link rel="stylesheet" href="chat.css">
+<div id="bubble">
+  <header><span>Claude</span><button id="new" title="Start a new conversation">New chat</button><button id="close" aria-label="Close" title="Close (Esc)">×</button></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="form"><textarea id="q" rows="1" placeholder="Ask me anything" aria-label="Your question"></textarea><button id="send">Ask</button></form>
+</div>
+<script type="module" src="chat.js"></script>

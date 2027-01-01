@@ -1,0 +1,27 @@
+:root{--bg:#faf6ef;--ink:#2a1d17;--soft:#7a675c;--line:#e4d8ca;--clay:#b9532f;--you:#f0e5d8;--err:#a1261b}
+@media(prefers-color-scheme:dark){:root{--bg:#2a2320;--ink:#f4ebe2;--soft:#b8a598;--line:#463a34;--clay:#e08a6a;--you:#3a302b;--err:#ff9d90}}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;overflow:hidden;font:14px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+#bubble{margin:0 4px 12px;background:var(--bg);border:2px solid var(--clay);border-radius:12px;position:relative}
+#bubble::after{content:"";position:absolute;left:50%;bottom:-9px;width:14px;height:14px;margin-left:-7px;background:var(--bg);border:solid var(--clay);border-width:0 2px 2px 0;transform:rotate(45deg)}
+header{display:flex;align-items:center;gap:4px;padding:6px 6px 2px 12px;font-weight:600}
+header span{flex:1}
+button{font:inherit;color:var(--soft);background:none;border:0;border-radius:6px;padding:2px 8px;cursor:pointer}
+button:hover{background:var(--you);color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--clay);outline-offset:1px}
+#log{max-height:400px;overflow-y:auto;padding:0 12px;overflow-wrap:anywhere;user-select:text}
+#log>*{margin:6px 0}
+.you{background:var(--you);border-radius:8px;padding:5px 10px;margin-left:40px!important;white-space:pre-wrap}
+.err{color:var(--err)}
+.wait{color:var(--soft)}
+.bot p,.bot ul,.bot ol,.bot pre{margin:0 0 6px}
+.bot ul,.bot ol{padding-left:20px}
+code{font:12.5px Consolas,monospace;background:var(--you);border-radius:4px;padding:1px 4px}
+pre{background:var(--you);border-radius:8px;padding:8px;overflow-x:auto}
+pre code{padding:0;background:none}
+form{display:flex;gap:6px;padding:6px 8px 8px;position:relative;z-index:1}
+textarea{flex:1;resize:none;max-height:110px;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+textarea::placeholder{color:var(--soft)}
+#send{background:var(--clay);color:var(--bg);font-weight:600;padding:0 14px}
+#send:hover{filter:brightness(1.08)}
+.app{border-left:3px solid var(--clay);padding-left:8px}
