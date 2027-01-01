@@ -1,1 +1,1 @@
-{ "identifier": "default", "windows": ["buddy", "chat"], "permissions": ["core:event:default"] }
+{ "identifier": "default", "windows": ["buddy", "chat", "say"], "permissions": ["core:event:default"] }

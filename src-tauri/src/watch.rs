@@ -1,8 +1,8 @@
 //! Read-only view of Windows: monitors, window positions, media playback, running game.
 //! Games are only noticed by name or Steam's own "running" flag; they are never opened or touched.
 use crate::brain::{Monitor, Rect, Win};
-use windows::{core::*, Win32::{Foundation::*, Graphics::{Dwm::*, Gdi::*}, System::{Diagnostics::ToolHelp::*, Registry::*},
-    UI::{HiDpi::*, WindowsAndMessaging::*}}, Media::Control::*};
+use windows::{core::*, Win32::{Foundation::*, Graphics::{Dwm::*, Gdi::*}, System::{Diagnostics::ToolHelp::*, Registry::*, SystemInformation::GetTickCount},
+    UI::{HiDpi::*, Input::KeyboardAndMouse::{GetLastInputInfo, LASTINPUTINFO}, WindowsAndMessaging::*}}, Media::Control::*};
 
 fn rect(r: RECT) -> Rect { Rect { l: r.left, t: r.top, r: r.right, b: r.bottom } }
 
@@ -64,19 +64,43 @@ pub fn game_running() -> bool {
     (steam.is_ok() && id != 0) || process_exists("VALORANT-Win64-Shipping.exe")
 }
 
-pub fn process_exists(name: &str) -> bool {
+pub fn process_exists(name: &str) -> bool { process_id(name).is_some() }
+
+pub fn process_id(name: &str) -> Option<u32> {
     unsafe {
-        let Ok(snap) = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) else { return false };
+        let Ok(snap) = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0) else { return None };
         let mut e = PROCESSENTRY32W { dwSize: size_of::<PROCESSENTRY32W>() as u32, ..Default::default() };
         let mut ok = Process32FirstW(snap, &mut e).is_ok();
-        let mut found = false;
-        while ok && !found {
+        let mut found = None;
+        while ok && found.is_none() {
             let end = e.szExeFile.iter().position(|c| *c == 0).unwrap_or(0);
-            found = String::from_utf16_lossy(&e.szExeFile[..end]).eq_ignore_ascii_case(name);
+            if String::from_utf16_lossy(&e.szExeFile[..end]).eq_ignore_ascii_case(name) { found = Some(e.th32ProcessID); }
             ok = Process32NextW(snap, &mut e).is_ok();
         }
         let _ = CloseHandle(snap);
         found
+    }
+}
+
+pub fn local() -> std::path::PathBuf { std::env::var("LOCALAPPDATA").unwrap_or_default().into() }
+
+/// Seconds since the keyboard or mouse was last used.
+pub fn idle_secs() -> u32 {
+    let mut i = LASTINPUTINFO { cbSize: size_of::<LASTINPUTINFO>() as u32, ..Default::default() };
+    unsafe { if GetLastInputInfo(&mut i).as_bool() { GetTickCount().wrapping_sub(i.dwTime) / 1000 } else { 0 } }
+}
+
+/// Screen area of the window in front, if it belongs to `pid`.
+pub fn front_window(pid: u32) -> Option<Rect> {
+    unsafe {
+        let h = GetForegroundWindow();
+        let mut p = 0;
+        GetWindowThreadProcessId(h, Some(&mut p));
+        if h.is_invalid() || p != pid || IsIconic(h).as_bool() { return None; }
+        let (mut r, mut o) = (RECT::default(), POINT::default());
+        GetClientRect(h, &mut r).ok()?;
+        if !ClientToScreen(h, &mut o).as_bool() { return None; }
+        Some(Rect { l: o.x, t: o.y, r: o.x + r.right, b: o.y + r.bottom })
     }
 }
 

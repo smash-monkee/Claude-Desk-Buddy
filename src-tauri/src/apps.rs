@@ -111,7 +111,7 @@ pub fn request(text: &str) -> Option<String> {
     if t.len() > 80 || t.contains('\n') { return None; }
     let mut w: Vec<&str> = t.split_whitespace().collect();
     let is = |s: &str, list: &[&str]| list.contains(&s.trim_matches(',').to_lowercase().as_str());
-    while w.first().is_some_and(|s| is(s, &["hey", "can", "could", "you", "please", "pls", "claude"])) { w.remove(0); }
+    while w.first().is_some_and(|s| is(s, &["hey", "can", "could", "you", "please", "pls", "claude", "gabriel"])) { w.remove(0); }
     while w.last().is_some_and(|s| is(s, &["please", "pls", "app", "now", "me", "for"])) { w.pop(); }
     if w.len() < 2 || !is(w[0], &["open", "launch", "start", "run"]) { return None; }
     w.remove(0);

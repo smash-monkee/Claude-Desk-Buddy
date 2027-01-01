@@ -4,7 +4,8 @@
 <title>Ask the buddy</title>
 <link rel="stylesheet" href="chat.css">
 <div id="bubble">
-  <header><span>Claude</span><button id="new" title="Start a new conversation">New chat</button><button id="close" aria-label="Close" title="Close (Esc)">×</button></header>
+  <header><span><b id="name">Claude</b><small id="status"></small></span><button id="recap" hidden>Recap</button><button id="skin" title="Change how he looks" aria-expanded="false">Skins</button><button id="new" title="Start a new conversation">New chat</button><button id="close" aria-label="Close" title="Close (Esc)">×</button></header>
+  <div id="skins" role="group" aria-label="Skins" hidden></div>
   <div id="log" aria-live="polite"></div>
   <form id="form"><textarea id="q" rows="1" placeholder="Ask me anything" aria-label="Your question"></textarea><button id="send">Ask</button></form>
 </div>
